@@ -1,37 +1,41 @@
-SPORTSHUB — MYSQL EDITION
+SPORTSHUB
 
 REQUIREMENTS
-- Node.js (LTS)
-- MySQL Server and MySQL Workbench (or MySQL command line)
+- Node.js LTS
+- A Supabase project
 - VS Code
 
 SETUP
-1. Install Node.js and MySQL.
-2. Open this folder in VS Code.
-3. Open a terminal in this folder and run: npm install
-4. In MySQL Workbench, open schema.sql and execute it. This creates the sportshub database and tables.
-5. Copy .env.example to a new file named .env.
-6. Edit .env with your MySQL username/password and a long random JWT_SECRET. Never share .env or upload it to GitHub.
-7. In the VS Code terminal, run: npm run create-admin. Enter the administrator name, email and password.
-8. Start the server: npm start
-9. Open http://localhost:3000 in your browser. Do not open index.html directly or use Live Server; the Node server must run.
+1. Open this folder in VS Code and run: npm install
+2. In your Supabase project, open SQL Editor and run schema.sql.
+3. Copy .env.example to .env.
+4. In the Supabase project API settings, copy the project URL, publishable key
+   and secret key into .env. Keep the secret key private; it is used only by
+   the Node server and must never be added to frontend code or shared.
+5. Create an administrator: npm run create-admin. Enter the admin name, email
+   and password when prompted.
+6. For the VS Code Go Live button, first run npm start in a terminal and leave
+   it running. Then click Go Live. Workspace settings serve the frontend from
+   public on http://127.0.0.1:5500 and route its API requests to the Node server
+   at http://localhost:3000. Restart Live Server after changing these settings.
+7. Alternatively, choose "SportsHub: Run website" under Run and Debug and press
+   F5. VS Code starts the complete app and opens it at http://localhost:3001.
 
 LOGIN / SIGN-UP
 - The admin account is created with npm run create-admin.
-- New accounts created from the sign-up page have the member role.
+- New accounts created on the sign-up page have the member role.
 - Members can log in and post community messages.
-- Only administrators can add/edit/delete club records through the management interface.
+- Only administrators can add, edit or delete club records.
 
 DATABASE
-- users: login accounts and roles
-- members: club member directory
-- training: practice schedule
-- events: events and tournaments
-- announcements: club updates
-- messages: community messages
+- Supabase Auth stores login accounts.
+- public.users stores account profiles and roles.
+- public.members stores the club member directory.
+- public.training stores practice schedules.
+- public.events stores events and tournaments.
+- public.announcements stores club updates.
+- public.messages stores community messages.
 
-IMPORTANT
-- This project uses a Node.js API between the browser and MySQL. Never put MySQL passwords in frontend JavaScript.
-- Passwords are stored as bcrypt hashes. Login uses signed JWT tokens.
-- This is an educational local project. Before public deployment, add HTTPS, stronger validation, rate limiting, secure cookie-based sessions, backups and production database credentials.
-- Existing sample data from the LocalStorage demo is not automatically migrated. Add records through the admin dashboard after setup.
+The Node.js API uses the Supabase service key on the server. Row-level security
+is enabled on the tables; do not expose the service key to browser code.
+Existing LocalStorage demo data is not automatically migrated.

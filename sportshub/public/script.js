@@ -1,14 +1,15 @@
 const $ = (id) => document.getElementById(id);
+const API_ORIGIN = ["3000", "3001"].includes(location.port) ? "" : "http://localhost:3000";
 const today = new Date();
 $("today").textContent = today.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
 
 let data = {members:[],training:[],events:[],announcements:[],messages:[]};
 const token = localStorage.getItem("sportshub_token");
-const currentUser = JSON.parse(localStorage.getItem("sportshub_user") || "null");
+let currentUser = JSON.parse(localStorage.getItem("sportshub_user") || "null");
 if (!token || !currentUser) window.location.replace("login.html");
 
 async function api(path, options={}) {
-  const response = await fetch("/api"+path, {
+  const response = await fetch(API_ORIGIN + "/api" + path, {
     ...options,
     headers: {"Content-Type":"application/json", "Authorization":"Bearer "+token, ...(options.headers||{})}
   });
@@ -17,6 +18,17 @@ async function api(path, options={}) {
   return result;
 }
 let editing = null, currentType = null;
+
+function updateCurrentUser(user){
+  currentUser={...currentUser,...user};
+  localStorage.setItem("sportshub_user",JSON.stringify(currentUser));
+  document.querySelectorAll(".profile strong").forEach(el=>el.textContent=currentUser.name);
+  document.querySelectorAll(".profile small").forEach(el=>el.textContent=currentUser.role);
+  document.querySelectorAll(".avatar,.mini-avatar").forEach(el=>el.textContent=initials(currentUser.name));
+  const isAdmin=currentUser.role==="admin";
+  ["addMemberBtn","quickAdd","quickAddTraining","quickAddEvent","quickAddAnnouncement","addTrainingBtn","addEventBtn","addAnnouncementBtn"].forEach(id=>{const el=$(id);if(el)el.hidden=!isAdmin;});
+  const quickActions=$("quickActions");if(quickActions)quickActions.hidden=!isAdmin;
+}
 
 async function save(){
   try { await api("/data", {method:"PUT", body:JSON.stringify(data)}); renderAll(); }
@@ -39,7 +51,7 @@ $("menuBtn").addEventListener("click",()=>$("sidebar").classList.toggle("open"))
 $("topNotice").addEventListener("click",()=>navigate("announcements"));
 $("helpBtn").addEventListener("click",()=>showToast("Use the sidebar to manage members, training, events and updates."));
 $("logoutBtn").addEventListener("click",()=>{localStorage.removeItem("sportshub_token");localStorage.removeItem("sportshub_user");window.location.href="login.html";});
-if(currentUser){document.querySelectorAll(".profile strong").forEach(el=>el.textContent=currentUser.name);document.querySelectorAll(".profile small").forEach(el=>el.textContent=currentUser.role);document.querySelectorAll(".avatar,.mini-avatar").forEach(el=>el.textContent=initials(currentUser.name));if(currentUser.role!=="admin"){["addMemberBtn","quickAdd","addTrainingBtn","addEventBtn","addAnnouncementBtn"].forEach(id=>{const el=$(id);if(el)el.hidden=true;});}}
+if(currentUser)updateCurrentUser(currentUser);
 
 
 const fields = {
@@ -100,6 +112,9 @@ $("modalForm").addEventListener("submit",e=>{
 });
 $("addMemberBtn").addEventListener("click",()=>openModal("member"));
 $("quickAdd").addEventListener("click",()=>openModal("member"));
+$("quickAddTraining").addEventListener("click",()=>openModal("training"));
+$("quickAddEvent").addEventListener("click",()=>openModal("event"));
+$("quickAddAnnouncement").addEventListener("click",()=>openModal("announcement"));
 $("addTrainingBtn").addEventListener("click",()=>openModal("training"));
 $("addEventBtn").addEventListener("click",()=>openModal("event"));
 $("addAnnouncementBtn").addEventListener("click",()=>openModal("announcement"));
@@ -175,7 +190,7 @@ document.addEventListener("click",e=>{
 $("memberSearch").addEventListener("input",renderMembers);$("memberFilter").addEventListener("change",renderMembers);
 $("trainingSearch").addEventListener("input",renderTraining);$("trainingSportFilter").addEventListener("change",renderTraining);
 async function initSportsHub(){
-  try{data=await api("/data");renderAll();$("chatName").value=currentUser?.name||"";}
+  try{const session=await api("/auth/me");updateCurrentUser(session.user);data=await api("/data");renderAll();$("chatName").value=currentUser.name;}
   catch(error){showToast(error.message);if(error.message.toLowerCase().includes("token")||error.message.toLowerCase().includes("unauthorized")){localStorage.clear();window.location.href="login.html";}}
 }
 initSportsHub();

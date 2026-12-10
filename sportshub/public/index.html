@@ -34,7 +34,13 @@
       </header>
 
       <section class="page active" id="page-dashboard">
-        <div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Good morning, Admin</h1><p class="subheading">Here's what's happening at your club today.</p></div><button class="primary-btn" id="quickAdd">＋ Add member</button></div>
+        <div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Good morning, Admin</h1><p class="subheading">Here's what's happening at your club today.</p></div></div>
+        <div class="quick-actions" id="quickActions" role="group" aria-label="Quick add actions">
+          <button class="primary-btn" id="quickAdd">＋ Add member</button>
+          <button class="primary-btn" id="quickAddTraining">＋ Add session</button>
+          <button class="primary-btn" id="quickAddEvent">＋ Create event</button>
+          <button class="primary-btn" id="quickAddAnnouncement">＋ New announcement</button>
+        </div>
         <div class="stats-grid">
           <article class="stat-card"><div class="stat-top"><span>Total members</span><span class="stat-icon green">♙</span></div><strong id="statMembers">0</strong><small><b class="positive">Active club roster</b></small></article>
           <article class="stat-card"><div class="stat-top"><span>Training sessions</span><span class="stat-icon blue">◷</span></div><strong id="statTraining">0</strong><small>Scheduled sessions</small></article>
