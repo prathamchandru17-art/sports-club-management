@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportsHub | Sports Club Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">S</div><div><strong>SportsHub</strong><small>CLUB MANAGEMENT</small></div></div>
+      <div class="club-switch"><span class="club-dot"></span><span>REVA Sports Club</span><span class="chevron">⌄</span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="members"><span>♙</span> Members</button>
+        <button class="nav-link" data-page="training"><span>◷</span> Training schedule</button>
+        <button class="nav-link" data-page="events"><span>⚑</span> Events & tournaments</button>
+        <button class="nav-link" data-page="announcements"><span>◉</span> Announcements</button>
+        <button class="nav-link" data-page="community"><span>☷</span> Member community</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">?</div><strong>Need a hand?</strong><p>Manage your club with ease.</p><button id="helpBtn">View quick guide →</button></div>
+        <div class="profile"><div class="avatar">AD</div><div><strong>Club Admin</strong><small>Administrator</small></div><button id="logoutBtn" title="Sign out">↗</button></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">SportsHub <span>/</span> <strong id="crumb">Dashboard</strong></div>
+        <div class="top-actions"><span class="today" id="today"></span><button class="icon-btn" id="topNotice" title="Announcements">♧</button><div class="mini-avatar">AD</div></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading"><div><p class="eyebrow">OVERVIEW</p><h1>Good morning, Admin</h1><p class="subheading">Here's what's happening at your club today.</p></div><button class="primary-btn" id="quickAdd">＋ Add member</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total members</span><span class="stat-icon green">♙</span></div><strong id="statMembers">0</strong><small><b class="positive">Active club roster</b></small></article>
+          <article class="stat-card"><div class="stat-top"><span>Training sessions</span><span class="stat-icon blue">◷</span></div><strong id="statTraining">0</strong><small>Scheduled sessions</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Upcoming events</span><span class="stat-icon orange">⚑</span></div><strong id="statEvents">0</strong><small>Events on the calendar</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Announcements</span><span class="stat-icon purple">◉</span></div><strong id="statAnnouncements">0</strong><small>Club updates posted</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-heading"><div><h2>Upcoming training</h2><p>Your next scheduled sessions</p></div><button class="text-btn" data-go="training">View schedule →</button></div><div id="dashboardTraining" class="compact-list"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Club announcements</h2><p>Latest news and updates</p></div><button class="text-btn" data-go="announcements">View all →</button></div><div id="dashboardAnnouncements" class="announcement-list"></div></article>
+        </div>
+        <article class="panel"><div class="panel-heading"><div><h2>Upcoming events</h2><p>Competitions and club activities</p></div><button class="text-btn" data-go="events">View events →</button></div><div id="dashboardEvents" class="event-strip"></div></article>
+      </section>
+
+      <section class="page" id="page-members">
+        <div class="page-heading"><div><p class="eyebrow">CLUB DIRECTORY</p><h1>Members</h1><p class="subheading">Manage your club roster and member details.</p></div><button class="primary-btn" id="addMemberBtn">＋ Add member</button></div>
+        <div class="toolbar"><div class="search-box"><span>⌕</span><input id="memberSearch" placeholder="Search name, sport or email..."></div><select id="memberFilter"><option value="all">All members</option><option>Active</option><option>Inactive</option></select></div>
+        <article class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>SPORT</th><th>EMAIL</th><th>JOINED</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="membersTable"></tbody></table></div><div class="empty-state" id="membersEmpty" hidden>No members found. Add your first club member.</div></article>
+      </section>
+
+      <section class="page" id="page-training">
+        <div class="page-heading"><div><p class="eyebrow">PRACTICE & DEVELOPMENT</p><h1>Training schedule</h1><p class="subheading">Plan sessions and keep every team on track.</p></div><button class="primary-btn" id="addTrainingBtn">＋ Add session</button></div>
+        <div class="toolbar"><div class="search-box"><span>⌕</span><input id="trainingSearch" placeholder="Search sessions..."></div><select id="trainingSportFilter"><option value="all">All sports</option><option>Football</option><option>Basketball</option><option>Cricket</option><option>Badminton</option><option>Volleyball</option><option>Athletics</option></select></div>
+        <div class="cards-grid" id="trainingCards"></div>
+        <div class="empty-state" id="trainingEmpty" hidden>No training sessions match your search.</div>
+      </section>
+
+      <section class="page" id="page-events">
+        <div class="page-heading"><div><p class="eyebrow">WHAT'S HAPPENING</p><h1>Events & tournaments</h1><p class="subheading">Organise competitions, matches and club activities.</p></div><button class="primary-btn" id="addEventBtn">＋ Create event</button></div>
+        <div class="cards-grid" id="eventCards"></div>
+        <div class="empty-state" id="eventsEmpty" hidden>No events yet. Create your first event.</div>
+      </section>
+
+      <section class="page" id="page-announcements">
+        <div class="page-heading"><div><p class="eyebrow">STAY CONNECTED</p><h1>Announcements</h1><p class="subheading">Share important updates with club members.</p></div><button class="primary-btn" id="addAnnouncementBtn">＋ New announcement</button></div>
+        <div class="announcement-page-list" id="announcementCards"></div>
+        <div class="empty-state" id="announcementsEmpty" hidden>No announcements yet. Post an update for your club.</div>
+      </section>
+
+      <section class="page" id="page-community">
+        <div class="page-heading"><div><p class="eyebrow">CLUB COMMUNITY</p><h1>Member community</h1><p class="subheading">Chat with teammates, share updates and discuss club activities.</p></div><span class="community-online"><span></span> Club discussion board</span></div>
+        <div class="community-layout">
+          <aside class="community-sidebar panel">
+            <h2>Channels</h2>
+            <button class="channel-btn active" data-channel="All"><span>▦</span> All messages <small id="allCount">0</small></button>
+            <button class="channel-btn" data-channel="General"><span>#</span> General</button>
+            <button class="channel-btn" data-channel="Football"><span>#</span> Football</button>
+            <button class="channel-btn" data-channel="Cricket"><span>#</span> Cricket</button>
+            <button class="channel-btn" data-channel="Badminton"><span>#</span> Badminton</button>
+            <button class="channel-btn" data-channel="Events"><span>#</span> Events</button>
+            <div class="community-note"><strong>Community guidelines</strong><p>Be respectful, keep discussions relevant and never share private member information.</p></div>
+          </aside>
+          <section class="panel chat-panel">
+            <div class="chat-heading"><div><h2 id="channelTitle">All messages</h2><p>Club members can share messages with the community.</p></div><span class="member-count" id="messageCount">0 messages</span></div>
+            <div class="chat-messages" id="chatMessages"></div>
+            <form class="chat-composer" id="chatForm">
+              <div class="composer-top"><input id="chatName" maxlength="32" placeholder="Your name" aria-label="Your name" required><select id="chatChannel" aria-label="Choose channel"><option>General</option><option>Football</option><option>Cricket</option><option>Badminton</option><option>Events</option></select></div>
+              <div class="composer-bottom"><textarea id="chatText" maxlength="500" placeholder="Write a message to your club..." required></textarea><button class="primary-btn" type="submit">Send message ↗</button></div>
+              <small>Keep it friendly. Maximum 500 characters.</small>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow">SPORTSHUB WORKSPACE</p><h2 id="modalTitle">Add member</h2></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+      <form id="modalForm"><div id="modalFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button class="primary-btn" type="submit" id="saveBtn">Save</button></div></form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
