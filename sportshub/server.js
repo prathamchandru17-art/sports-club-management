@@ -436,7 +436,7 @@ app.delete("/api/messages/:id", auth, async (req, res) => {
 });
 
 // WEBSITE HOME PAGE
-app.get("*", (req, res) => {
+app.get("/{*splat}", (req, res) => {
     res.sendFile(path.join(__dirname, "public", "index.html"));
 });
 

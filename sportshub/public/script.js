@@ -1,5 +1,7 @@
 const $ = (id) => document.getElementById(id);
-const API_ORIGIN = ["3000", "3001"].includes(location.port) ? "" : "http://localhost:3000";
+const API_ORIGIN = location.port === "5500"
+  ? "http://localhost:3000"
+  : "";
 const today = new Date();
 $("today").textContent = today.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
 
