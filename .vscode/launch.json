@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "SportsHub: Run website",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}\\sportshub\\server.js",
+      "cwd": "${workspaceFolder}\\sportshub",
+      "console": "integratedTerminal",
+      "env": {
+        "PORT": "3001"
+      },
+      "serverReadyAction": {
+        "pattern": "SportsHub running at (https?://\\S+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    }
+  ]
+}
